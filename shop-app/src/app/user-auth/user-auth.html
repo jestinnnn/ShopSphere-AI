@@ -1,0 +1,60 @@
+@if (flag) {
+  <div class="container">
+    <h2>Create Account</h2>
+
+    <form #sellerSignUpForm="ngForm" (ngSubmit)="signup(sellerSignUpForm.value)">
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" ngModel required name="username" />
+      </div>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email" ngModel required name="email" />
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" placeholder="Enter your password" ngModel required name="password" />
+      </div>
+
+      <button class="btn">Sign Up</button>
+    </form>
+
+    <div class="footer">Already have an account? <a (click)="flag = !flag">Login</a></div>
+  </div>
+}
+@if (!flag) {
+  <div class="container">
+    <h2>Login Account</h2>
+
+    <form #sellerLogInForm="ngForm" (ngSubmit)="login(sellerLogInForm.value)">
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          placeholder="Enter your email"
+          ngModel
+          required
+          name="email"
+          id="email"
+        />
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          placeholder="Enter your password"
+          ngModel
+          required
+          name="password"
+          id="password"
+        />
+      </div>
+
+      <button class="btn">Login</button>
+    </form>
+    <div class="footer">Dont have an account? <a (click)="flag = !flag">Register</a></div>
+  </div>
+}

@@ -1,0 +1,60 @@
+<div class="main">
+  @for (product of productt; track $index) {
+    <div class="product-card">
+      <div class="image-container">
+        <img [src]="product.image" alt="product image" />
+        <span class="price">₹{{ product.price }}</span>
+      </div>
+
+      <div class="product-details">
+        <h3>{{ product.category }}</h3>
+        <p class="description">{{ product.description }}</p>
+
+        <div class="meta">
+          <span class="color">Color: {{ product.color }}</span>
+        </div>
+
+        <button class="btn" (click)="openUpdate(product)">Update</button>
+
+        <div class="small-actions">
+          <button class="mini-btn delete" (click)="deleteProduct(product._id)">🗑️</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+@if (selectedProduct) {
+  <div class="modal-overlay">
+    <div class="modal">
+      <h2>Update Product</h2>
+
+      <form (ngSubmit)="saveUpdate()">
+        <div class="form-group">
+          <label>Category</label>
+          <input type="text" [(ngModel)]="selectedProduct!.category" name="category" required />
+        </div>
+
+        <div class="form-group">
+          <label>Price (₹)</label>
+          <input type="number" [(ngModel)]="selectedProduct!.price" name="price" required />
+        </div>
+
+        <div class="form-group">
+          <label>Color</label>
+          <input type="text" [(ngModel)]="selectedProduct!.color" name="color" required />
+        </div>
+
+        <div class="form-group">
+          <label>Description</label>
+          <textarea [(ngModel)]="selectedProduct!.description" name="description"></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="save-btn" (click)="saveUpdate()">Save</button>
+          <button type="button" class="cancel-btn" (click)="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

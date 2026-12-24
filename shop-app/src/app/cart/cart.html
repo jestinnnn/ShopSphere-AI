@@ -1,0 +1,86 @@
+@if (cartItems.length) {
+  <div class="cart-container">
+    <div class="cart-items">
+      <h2>Your Cart</h2>
+
+      @for (item of cartItems; track item.productId) {
+        <div class="cart-item">
+          <img [src]="item.image" alt="{{ item.name }}" />
+
+          <div class="details">
+            <h3>{{ item.name }}</h3>
+            <p class="category">{{ item.category }}</p>
+            <p class="price">₹{{ item.price }}</p>
+
+            <div class="quantity">
+              <span>{{ item.quantity || 1 }}</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <p class="total">₹{{ item.price * (item.quantity || 1) }}</p>
+            <button class="remove" (click)="remove(item._id!, item.userId)">Remove</button>
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="summary">
+      <h3>Order Summary</h3>
+
+      <div class="summary-item">
+        <span>Items</span>
+        <span>{{ cartItems.length }}</span>
+      </div>
+
+      <div class="summary-item">
+        <span>Total</span>
+        <span>{{ getTotal() }}</span>
+      </div>
+      @if (cartItems[0].userId) {
+        <button class="checkout" (click)="openCheckout()">Proceed to Checkout</button>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="empty">
+    <h2>Your cart is empty 🛒</h2>
+  </div>
+}
+
+@if (showCheckout) {
+  <div class="overlay">
+    <div class="checkout-modal">
+      <h2>Checkout</h2>
+
+      <form #checkoutForm="ngForm" (ngSubmit)="placeOrder(checkoutForm.value)">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="text" name="phone" ngModel required />
+        </div>
+
+        <div class="form-group">
+          <label>Address</label>
+          <textarea name="address" ngModel required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Delivery Type</label>
+          <select name="delivery" ngModel required>
+            <option value="standard">Standard</option>
+            <option value="express">Express</option>
+          </select>
+        </div>
+
+        <div class="summary-box">
+          <p><strong>Total:</strong> ₹{{ getTotal() }}</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" [disabled]="checkoutForm.invalid">Place Order</button>
+          <button type="button" class="cancel" (click)="closeCheckout()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

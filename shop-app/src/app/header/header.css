@@ -1,0 +1,167 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* =========================
+   NAVBAR BASE
+========================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #0f172a;
+    padding: 14px 40px;
+    color: white;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo a {
+    font-size: 22px;
+    font-weight: bold;
+    color: #60a5fa;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.nav-links li a:hover {
+    color: white;
+}
+
+/* Login / Logout button */
+.login-btn {
+    padding: 6px 14px;
+    background: #3b82f6;
+    border-radius: 6px;
+    color: white !important;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    background: #2563eb;
+}
+
+/* =========================
+   IMAGE SEARCH BOX
+========================= */
+.search-upload-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #111827;
+    padding: 8px 12px;
+    border-radius: 10px;
+
+    border: 1px solid #1f2937;
+}
+
+/* Upload button */
+.upload-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background: #1f2937;
+    color: #e5e7eb;
+
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    font-size: 13px;
+}
+
+.upload-btn:hover {
+    background: #374151;
+    color: #ffffff;
+}
+
+.upload-btn input {
+    display: none;
+}
+
+/* File name display */
+.file-name {
+    max-width: 120px;
+    font-size: 12px;
+    color: #94a3b8;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Search button */
+.search-btn {
+    padding: 8px 14px;
+    border: none;
+
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+
+    border-radius: 8px;
+    cursor: pointer;
+
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.search-btn:hover {
+    transform: translateY(-1px);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 20px;
+    }
+
+    .search-upload-box {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

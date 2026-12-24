@@ -1,0 +1,75 @@
+@if (loading) {
+  <div class="loader-container">
+    <div class="spinner"></div>
+    <p>Loading products...</p>
+  </div>
+} @else {
+  @if (productt; as p) {
+    <div class="product-container">
+      <div class="product-card">
+        <!-- LEFT: IMAGE -->
+        <div class="product-image">
+          <img [src]="p.image" [alt]="p.name" />
+        </div>
+
+        <!-- RIGHT: DETAILS -->
+        <div class="product-details">
+          <h1 class="product-title">{{ p.name }}</h1>
+
+          <p class="product-category">
+            Category: <span>{{ p.category }}</span>
+          </p>
+
+          <p class="product-color">
+            Color: <span>{{ p.color }}</span>
+          </p>
+
+          <h2 class="product-price">${{ p.price }}</h2>
+
+          <p class="product-description">
+            {{ p.description }}
+          </p>
+          <!-- QUANTITY -->
+          <div class="quantity-section">
+            <span>Quantity:</span>
+
+            <div class="quantity-box">
+              <button (click)="decrease()">−</button>
+              <input type="text" [value]="quantity" readonly />
+              <button (click)="increase()">+</button>
+            </div>
+          </div>
+
+          <!-- BUTTONS -->
+          <div class="product-actions">
+            <button class="btn add-cart" (click)="addCart()">Add to Cart</button>
+            <button class="btn buy-now">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+  @if (recProduct) {
+    <div class="main">
+      @for (product of recProduct; track $index) {
+        <div class="product-cardd">
+          <div class="image-container" (click)="nav(product._id)">
+            <img [src]="product.image" alt="product image" />
+            <span class="price">₹{{ product.price }}</span>
+          </div>
+
+          <div class="product-detailss">
+            <h3>{{ product.category }}</h3>
+            <p class="description">{{ product.name }}</p>
+
+            <div class="meta">consine Sim: {{ product.score | number: '1.2-2' }}</div>
+
+            <button class="btnn" [routerLink]="['/product-detail', product._id]">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+}

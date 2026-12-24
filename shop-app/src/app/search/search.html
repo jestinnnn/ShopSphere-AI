@@ -1,0 +1,67 @@
+<div class="container">
+
+  @if (result) {
+
+    <!-- ================= IMAGE ================= -->
+    <div class="card">
+      <h2>Detected Image</h2>
+      <img [src]="result.outputImage" />
+    </div>
+
+    <!-- ================= DETECTIONS ================= -->
+    <div class="card">
+      <h2>Detections</h2>
+
+      @for (det of result.detections; track det.label) {
+        <div class="det-box">
+
+          <div class="row">
+            <span class="label">{{ det.label }}</span>
+            <span class="conf">
+              {{ (det.confidence * 100).toFixed(0) }}%
+            </span>
+          </div>
+
+          <div class="bbox">
+            bbox: {{ det.bbox }}
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+    <!-- ================= RECOMMENDATIONS ================= -->
+    <div class="card">
+      <h2>Recommendations</h2>
+
+      @for (key of objectKeys(result.recommendations); track key) {
+
+        <h3 class="category">{{ key }}</h3>
+
+        <div class="grid">
+
+          @for (p of result.recommendations[key]; track p._id) {
+
+            <div class="product">
+
+              <img [src]="p.image" />
+
+              <div class="info">
+                <div class="name">{{ p.name }}</div>
+                <div class="price">₹ {{ p.price }}</div>
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

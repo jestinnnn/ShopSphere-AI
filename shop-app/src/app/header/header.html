@@ -1,0 +1,85 @@
+<nav class="navbar" style="padding: 21px">
+
+  <div class="logo">
+    <a routerLink="/">AppX</a>
+  </div>
+
+  @switch (menuTyppe) {
+
+    @case ('default') {
+
+      <!-- IMAGE SEARCH UPLOAD -->
+      <div class="search-upload-box">
+
+        <label class="upload-btn">
+          <input type="file" accept="image/*" (change)="onImageSelect($event)" hidden />
+
+          <span class="icon">📷</span>
+          <span>Visual Search</span>
+        </label>
+
+        @if (selectedImageName) {
+          <span class="file-name">{{ selectedImageName }}</span>
+        }
+
+        <button class="search-btn" (click)="uploadSearch()">
+          Search
+        </button>
+
+      </div>
+
+      <div>
+        <ul class="nav-links">
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/seller">Seller</a></li>
+          <li><a routerLink="/cart">Cart {{ cartItems }}</a></li>
+          <li><a routerLink="/user-auth" class="login-btn">Login</a></li>
+        </ul>
+      </div>
+    }
+
+    @case ('seller') {
+      <ul class="nav-links" style="padding: 18px">
+        <li><a routerLink="/seller">product list</a></li>
+        <li><a routerLink="/seller-add-product">addProduct</a></li>
+        <li>{{ sellerName }}</li>
+        <li><a routerLink="/login" class="login-btn" (click)="logoutSeller()">LogOut</a></li>
+      </ul>
+    }
+
+    @case ('user') {
+
+      <!-- IMAGE SEARCH UPLOAD -->
+      <div class="search-upload-box">
+
+        <label class="upload-btn">
+          <input type="file" accept="image/*" (change)="onImageSelect($event)" hidden />
+          <span class="icon">📷</span>
+          <span>Search by Image</span>
+        </label>
+
+        @if (selectedImageName) {
+          <span class="file-name">{{ selectedImageName }}</span>
+        }
+
+        <button class="search-btn" (click)="uploadSearch()">
+          Search
+        </button>
+
+      </div>
+
+      <div>
+        <ul class="nav-links">
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/orders">Orders</a></li>
+          <li><a routerLink="/cart">Cart {{ cartItems == 0 ? '' : cartItems }}</a></li>
+          <li>{{ userName }}</li>
+          <li><a (click)="logoutUser()" class="login-btn">Logout</a></li>
+        </ul>
+      </div>
+
+    }
+
+  }
+
+</nav>

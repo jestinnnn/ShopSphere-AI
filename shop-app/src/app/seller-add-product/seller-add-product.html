@@ -1,0 +1,100 @@
+<div class="page">
+  <div class="card">
+    <div class="header">
+      <h2>Add New Product</h2>
+      <p>Fill the details to list your product</p>
+    </div>
+
+    <form #f="ngForm" (ngSubmit)="addProduct(f.value)" class="form">
+      <!-- Row 1 -->
+      <div class="row">
+        <div class="input-group">
+          <label>Product Name</label>
+          <input
+            type="text"
+            name="name"
+            ngModel
+            required
+            #name="ngModel"
+            placeholder="iPhone 15 Pro"
+          />
+
+          @if (name.invalid && name.touched) {
+            <span class="error">Required</span>
+          }
+        </div>
+
+        <div class="input-group">
+          <label>Price</label>
+          <input type="number" name="price" ngModel required #price="ngModel" placeholder="999" />
+
+          @if (price.invalid && price.touched) {
+            <span class="error">Required</span>
+          }
+        </div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="row">
+        <div class="input-group">
+          <label>Color</label>
+          <input type="text" name="color" ngModel required #color="ngModel" placeholder="Black" />
+
+          @if (color.invalid && color.touched) {
+            <span class="error">Required</span>
+          }
+        </div>
+
+        <div class="input-group">
+          <label>Category</label>
+          <input
+            type="text"
+            name="category"
+            ngModel
+            required
+            #category="ngModel"
+            placeholder="Mobile"
+          />
+
+          @if (category.invalid && category.touched) {
+            <span class="error">Required</span>
+          }
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="input-group">
+        <label>Description</label>
+        <textarea
+          name="description"
+          ngModel
+          required
+          #description="ngModel"
+          placeholder="Enter product description..."
+        ></textarea>
+
+        @if (description.invalid && description.touched) {
+          <span class="error">Required</span>
+        }
+      </div>
+
+      <!-- Image Upload -->
+      <div class="input-group">
+        <label>Upload Image</label>
+        <input type="file" (change)="onFileSelected($event)" accept="image/*" required />
+      </div>
+
+      <!-- Image Preview -->
+      @if (imagePreview) {
+        <div class="preview">
+          <img [src]="imagePreview" />
+        </div>
+      }
+
+      <!-- Button -->
+      <button class="btn" [disabled]="f.invalid || !selectedFile || isLoading">
+        {{ isLoading ? 'Adding...' : 'Add Product' }}
+      </button>
+    </form>
+  </div>
+</div>

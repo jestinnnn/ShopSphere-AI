@@ -1,0 +1,28 @@
+<div class="main">
+  @if (loading) {
+    <div class="loader-container">
+      <div class="spinner"></div>
+      <p>Loading products...</p>
+    </div>
+  } @else {
+    @for (product of productt; track $index) {
+      <div class="product-card">
+        <div class="image-container" (click)="nav(product._id)">
+          <img [src]="product.image" alt="product image" />
+          <span class="price">₹{{ product.price }}</span>
+        </div>
+
+        <div class="product-details">
+          <h3>{{ product.category }}</h3>
+          <p class="description">{{ product.description }}</p>
+
+          <div class="meta">
+            <span class="color">Color: {{ product.color }}</span>
+          </div>
+
+          <button class="btn" [routerLink]="['/product-detail', product._id]">Add to Cart</button>
+        </div>
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,39 @@
+<div class="orders-container">
+  <h2>Your Orders</h2>
+
+  @if (orders.length > 0) {
+    @for (order of orders; track order._id) {
+      <div class="order-card">
+        @for (item of order.orderItems; track item.productId) {
+          <div class="order-left">
+            <img [src]="item.image" />
+
+            <div class="order-details">
+              <h3>{{ item.name }}</h3>
+              <p>Qty: {{ item.quantity }}</p>
+              <p class="price">₹{{ item.price }}</p>
+            </div>
+          </div>
+        }
+
+        <div class="order-middle">
+          <p><strong>Delivery:</strong> {{ order.delivery }}</p>
+          <p><strong>Phone:</strong> {{ order.phone }}</p>
+          <p><strong>Address:</strong> {{ order.address }}</p>
+        </div>
+
+        <div class="order-right">
+          <p class="total">₹{{ order.totalAmount }}</p>
+          <p class="date">{{ order.createdAt }}</p>
+          <span class="status">{{ order.status }}</span>
+
+          
+        </div>
+      </div>
+    }
+  } @else {
+    <div class="empty">
+      <h3>No orders yet 📦</h3>
+    </div>
+  }
+</div>
