@@ -1,0 +1,37 @@
+# Node.js and Angular
+node_modules/
+.angular/
+dist/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# AI models and training data
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.h5
+python/dataset/
+python/data/
+python/models/
+python/output/
+python/runs/
+python/evaluation/
+
+# Uploaded files
+uploads/
+
+# IDE and system files
+.vscode/
+.idea/
+desktop.ini
+.DS_Store
