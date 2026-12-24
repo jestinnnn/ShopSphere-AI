@@ -58,32 +58,34 @@ The Python module contains model training and inference scripts supporting image
 ### Customer Interface
 
 | Registration | Home Page |
-| :----------: | :-------: |
-|              |           |
+|:---:|:---:|
+| ![Registration](screenshots/01-customer-registration.jpg) | ![Home](screenshots/03-home.jpg) |
 
 | Shopping Cart | Order History |
-| :-----------: | :-----------: |
-|               |               |
+|:---:|:---:|
+| ![Cart](screenshots/02-cart.jpg) | ![Orders](screenshots/04-orders.jpg) |
 
 ### AI-Powered Shopping
 
 | Product Details | Visual Search |
-| :-------------: | :-----------: |
-|                 |               |
+|:---:|:---:|
+| ![Product Details](screenshots/05-product-details.jpg) | ![Visual Search](screenshots/06-visual-search-input.jpg) |
 
 **Search Recommendations**
 
-
+![Recommendations](screenshots/07-search-recommendations.jpg)
 
 ### Seller Interface
 
 | Seller Registration | Seller Dashboard |
-| :-----------------: | :--------------: |
-|                     |                  |
+|:---:|:---:|
+| ![Seller Registration](screenshots/08-seller-registration.jpg) | ![Seller Dashboard](screenshots/09-seller-home.jpg) |
 
 **Product Update**
 
-\<p align="center">   \<img src="screenshots/10-update-product.jpg" width="40%" /> \</p>
+<p align="center">
+  <img src="screenshots/10-update-product.jpg" width="40%">
+</p>
 
 ## System Architecture
 
