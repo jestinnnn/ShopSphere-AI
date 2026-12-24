@@ -3,6 +3,7 @@ node_modules/
 .angular/
 dist/
 
+shop-app/src/db.json
 # Environment and secrets
 .env
 .env.*
@@ -20,6 +21,7 @@ __pycache__/
 *.onnx
 *.pkl
 *.h5
+
 python/dataset/
 python/data/
 python/models/
